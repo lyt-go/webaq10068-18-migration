@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报审读入口</title>
+    <style>
+      body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; margin: 0; background: #f6f8fb; color: #1f2937; }
+      nav { background: #101828; padding: 10px 16px; display: flex; gap: 16px; }
+      nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; }
+      main { max-width: 760px; margin: 24px auto; background: #fff; border: 1px solid #d8dee6; border-radius: 10px; padding: 24px; }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      #published-stamp { font-size: 12px; color: #64748b; margin: 0 0 16px; }
+      article { line-height: 1.7; }
+      article:empty::before { content: '暂无已确认发布的现场简报。'; color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">返回工作台</a>
+      <a href="/desk.html">旧版编辑台</a>
+      <a href="/editor.html">新版编辑台</a>
+      <a href="/bulletin.html">审读入口</a>
+    </nav>
+    <main>
+      <h1>现场简报（审读入口）</h1>
+      <p id="published-stamp"></p>
+      <article id="published" aria-label="已发布现场简报"></article>
+    </main>
+    <script type="module" src="./bulletin-page.js"></script>
+  </body>
+</html>

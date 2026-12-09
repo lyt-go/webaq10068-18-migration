@@ -61,6 +61,34 @@ npm run build
 | 资源哈希 | `hash` | 资源哈希 | 资源路径、算法名称、哈希数值 |
 | 污点汇集 | `sink` | 污点汇集 | 汇点路径、来源分支、流经标记 |
 
+## 现场简报（草稿 / 发布分离）
+
+旧版 `desk.html` 只有一个 `localStorage` 键 `field-bulletin`，保存即预览，两个旧标签页会互相覆盖，
+`<aside>` 批注也会混进预览。新版把草稿和已发布正文拆成独立存储，页面如下：
+
+| 页面 | 入口 | 职责 |
+| --- | --- | --- |
+| 旧版编辑台 | `desk.html` | 保留原行为，只读写 `field-bulletin`，用于模拟升级前打开的旧标签页 |
+| 新版编辑台 | `editor.html` | 草稿列表、保存草稿、追回旧页保存、核对后确认发布 |
+| 审读入口 | `bulletin.html` | 只读，仅渲染已确认发布的正文 |
+
+存储键（均在浏览器 `localStorage`）：
+
+- `field-bulletin`：旧版唯一存稿；新版首次进入时一次性迁移，之后旧页的新保存按「追回」收编成草稿。
+- `field-bulletin:drafts`：草稿数组，保存原始 HTML，`<aside>仅供编辑核对</aside>` 等批注原样保留，
+  在草稿列表回看时仍能找到。
+- `field-bulletin:published`：已确认发布的正文，只有 `p / em / strong / br` 白名单排版；
+  审读入口只认这一项，刷新后也只显示已确认正文。
+
+白名单清洗逻辑在 `frontend/bulletin-safe.js`，旧 `bulletin.js` 与新版页面共用同一套规则。
+`test/bulletin.flow.test.mjs` 用 jsdom 跑通「迁移 → 发布现场指引 → 旧标签页晚班保存被追回、
+审读仍显示现场指引 → 确认发布晚班稿 → 审读显示晚班正文且无批注 → 刷新结果不变」全流程：
+
+```bash
+cd frontend
+npm test
+```
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走

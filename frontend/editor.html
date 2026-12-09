@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报编辑台（新版）</title>
+    <style>
+      body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; margin: 0; background: #f6f8fb; color: #1f2937; }
+      nav { background: #101828; padding: 10px 16px; display: flex; gap: 16px; }
+      nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; }
+      main { display: grid; grid-template-columns: 260px 1fr; gap: 16px; padding: 16px 20px; }
+      h1 { font-size: 18px; grid-column: 1 / -1; margin: 0; }
+      .panel { background: #fff; border: 1px solid #d8dee6; border-radius: 8px; padding: 14px; }
+      .panel h2 { font-size: 14px; margin: 0 0 10px; }
+      #draft-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      #draft-list li { display: flex; align-items: center; gap: 8px; }
+      #draft-list li.active .draft-link { font-weight: 700; }
+      .draft-link { border: 1px solid #d8dee6; background: #fff; border-radius: 6px; padding: 6px 10px; cursor: pointer; text-align: left; flex: 1; }
+      .aside-flag { font-size: 11px; color: #b54708; background: #fffaeb; border: 1px solid #fedf89; border-radius: 999px; padding: 1px 8px; }
+      .empty { color: #64748b; font-size: 13px; }
+      label { display: block; font-size: 12px; color: #64748b; margin-bottom: 10px; }
+      input, textarea { width: 100%; border: 1px solid #d8dee6; border-radius: 6px; padding: 8px; font: inherit; }
+      textarea { min-height: 160px; }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+      .btn { border: 1px solid #d8dee6; background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+      .btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+      #editor-note { font-size: 13px; color: #1f6feb; min-height: 18px; }
+      article { border: 1px dashed #d8dee6; border-radius: 6px; padding: 12px; min-height: 60px; background: #fafbfc; }
+      article:empty::before { content: '（清洗后预览为空）'; color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">返回工作台</a>
+      <a href="/desk.html">旧版编辑台</a>
+      <a href="/editor.html">新版编辑台</a>
+      <a href="/bulletin.html">审读入口</a>
+    </nav>
+    <main>
+      <h1>现场简报编辑台（草稿 / 发布分离）</h1>
+      <section class="panel">
+        <h2>草稿列表</h2>
+        <ul id="draft-list"></ul>
+        <div class="actions"><button id="new-draft" class="btn" type="button">新建草稿</button><button id="recover" class="btn" type="button">追回旧版保存</button></div>
+      </section>
+      <section class="panel">
+        <h2>草稿编辑（原文保留，含 &lt;aside&gt; 批注）</h2>
+        <input type="hidden" id="draft-id" />
+        <label>简报标题<input id="draft-title" type="text" placeholder="例如：步道开放现场指引" /></label>
+        <label>简报正文<textarea id="draft-content" placeholder="支持 p / em / strong / br；aside 等批注只留在草稿里"></textarea></label>
+        <div class="actions">
+          <button id="save" class="btn" type="button">保存草稿</button>
+          <button id="publish" class="btn primary" type="button">核对后确认发布</button>
+        </div>
+        <p id="editor-note" role="status"></p>
+        <h2>发布正文预览（白名单清洗后，与审读入口一致）</h2>
+        <article id="clean-preview" aria-label="发布正文预览"></article>
+      </section>
+    </main>
+    <script type="module" src="./editor.js"></script>
+  </body>
+</html>
